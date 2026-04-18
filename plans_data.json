@@ -1,1 +1,119 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "date": "2026-04-18",
+    "carriers": ["Boost Mobile", "Metro by T-Mobile"],
+    "description": "Master UPS (Unique Plan Identifier) Dataset - Complete Boost Mobile vs Metro by T-Mobile Plan Comparison"
+  },
+  "boost_mobile": {
+    "carrier_id": "BOOST_001",
+    "carrier_name": "Boost Mobile",
+    "network": "AT&T",
+    "plans": [
+      {
+        "ups_id": "BOOST_UNL_25",
+        "plan_name": "Unlimited",
+        "monthly_price_single": 25,
+        "pricing_structure": {"1_line": 25, "2_lines": 37.50, "3_lines": 50.00, "4_lines": 60.00},
+        "data_allowance_gb": "Unlimited",
+        "premium_data_gb": 50,
+        "hotspot_gb": "Unlimited from data pool",
+        "features": ["Unlimited talk", "Unlimited text", "Unlimited data", "Global Talk & Text (200+ destinations)", "No contract", "30-day money-back guarantee"],
+        "video_streaming": "Standard definition",
+        "additional_notes": "$5/month AutoPay discount included"
+      },
+      {
+        "ups_id": "BOOST_UNL_PLUS_50",
+        "plan_name": "Unlimited+",
+        "monthly_price_single": 50,
+        "pricing_structure": {"1_line": 50, "2_lines": 85.00, "3_lines": 110.00, "4_lines": 120.00},
+        "data_allowance_gb": "Unlimited",
+        "premium_data_gb": 40,
+        "hotspot_gb": "Unlimited from data pool",
+        "features": ["Unlimited talk", "Unlimited text", "Unlimited data", "Global Talk & Text (200+ destinations)", "No contract", "30-day money-back guarantee", "Up to $300 device savings"],
+        "video_streaming": "High definition",
+        "additional_notes": "$5/month AutoPay discount included"
+      },
+      {
+        "ups_id": "BOOST_PREMIUM_60",
+        "plan_name": "Unlimited Premium",
+        "monthly_price_single": 60,
+        "pricing_structure": {"1_line": 60, "2_lines": 120.00, "3_lines": 150.00, "4_lines": 200.00},
+        "data_allowance_gb": "Unlimited",
+        "premium_data_gb": 50,
+        "hotspot_gb": "Unlimited from data pool",
+        "features": ["Unlimited talk", "Unlimited text", "Unlimited data", "Global Talk & Text (200+ destinations)", "No contract", "30-day money-back guarantee"],
+        "video_streaming": "High definition",
+        "additional_notes": "Premium tier plan"
+      },
+      {
+        "ups_id": "BOOST_INFINITE_65",
+        "plan_name": "Infinite Access",
+        "monthly_price_single": 65,
+        "pricing_structure": {"1_line": 65, "2_lines": "N/A", "3_lines": "N/A", "4_lines": "N/A"},
+        "data_allowance_gb": "Unlimited",
+        "premium_data_gb": "Unlimited",
+        "hotspot_gb": "Unlimited",
+        "features": ["Unlimited talk", "Unlimited text", "Unlimited premium data", "Unlimited hotspot", "New iPhone every year", "Device trade-in included", "Global Talk & Text", "No contract", "30-day money-back guarantee"],
+        "video_streaming": "4K/Ultra HD",
+        "additional_notes": "Annual iPhone upgrade program included"
+      }
+    ]
+  },
+  "metro_by_tmobile": {
+    "carrier_id": "METRO_001",
+    "carrier_name": "Metro by T-Mobile",
+    "network": "T-Mobile",
+    "plans": [
+      {
+        "ups_id": "METRO_UNL_25",
+        "plan_name": "Unlimited 5G (BYOP)",
+        "monthly_price_single": 25,
+        "pricing_structure": {"1_line": 25, "2_lines": "N/A", "3_lines": "N/A", "4_lines": 25},
+        "data_allowance_gb": "Unlimited",
+        "premium_data_gb": "Unlimited",
+        "hotspot_gb": 0,
+        "features": ["Unlimited talk", "Unlimited text", "Unlimited 5G data", "Scam Shield", "T-Mobile Tuesdays", "No contract", "5-year price guarantee", "Taxes & fees included"],
+        "video_streaming": "Unlimited",
+        "additional_notes": "Bring Your Own Phone required. New customers with 4+ lines. Requires AutoPay"
+      },
+      {
+        "ups_id": "METRO_UNL_40",
+        "plan_name": "Unlimited 5G",
+        "monthly_price_single": 40,
+        "pricing_structure": {"1_line": 40, "2_lines": 65.00, "3_lines": 90.00, "4_lines": 100.00},
+        "data_allowance_gb": "Unlimited",
+        "premium_data_gb": "Unlimited",
+        "hotspot_gb": 0,
+        "features": ["Unlimited talk", "Unlimited text", "Unlimited 5G data", "Scam Shield", "T-Mobile Tuesdays", "No contract", "5-year price guarantee", "Taxes & fees included"],
+        "video_streaming": "Unlimited",
+        "additional_notes": "Standard unlimited plan with no hotspot"
+      },
+      {
+        "ups_id": "METRO_UNL_50",
+        "plan_name": "Unlimited 5G Plus",
+        "monthly_price_single": 50,
+        "pricing_structure": {"1_line": 50, "2_lines": 80.00, "3_lines": 105.00, "4_lines": 120.00},
+        "data_allowance_gb": "Unlimited",
+        "premium_data_gb": "Unlimited",
+        "hotspot_gb": 8,
+        "features": ["Unlimited talk", "Unlimited text", "Unlimited 5G data", "8GB mobile hotspot", "100GB Google One storage", "Scam Shield", "T-Mobile Tuesdays", "No contract", "5-year price guarantee", "Taxes & fees included"],
+        "video_streaming": "Unlimited",
+        "additional_notes": "Includes Google One cloud storage"
+      },
+      {
+        "ups_id": "METRO_UNL_60",
+        "plan_name": "Unlimited 5G Premium",
+        "monthly_price_single": 60,
+        "pricing_structure": {"1_line": 60, "2_lines": 95.00, "3_lines": 120.00, "4_lines": 120.00},
+        "data_allowance_gb": "Unlimited",
+        "premium_data_gb": "Unlimited",
+        "hotspot_gb": 25,
+        "features": ["Unlimited talk", "Unlimited text", "Unlimited 5G data", "25GB mobile hotspot", "100GB Google One storage", "Amazon Prime membership", "Scam Shield", "T-Mobile Tuesdays", "No contract", "5-year price guarantee", "Taxes & fees included"],
+        "video_streaming": "Unlimited",
+        "additional_notes": "Premium tier includes Amazon Prime"
+      }
+    ]
+  }
+}
 
