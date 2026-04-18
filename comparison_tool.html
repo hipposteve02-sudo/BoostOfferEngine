@@ -1,1 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boost Mobile vs Metro by T-Mobile — Plan Comparison Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Aptos:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Aptos','Segoe UI',sans-serif}
+body{background:#f5f5f3;padding:16px;color:#1a1a1a}
+h1{font-size:18px;font-weight:600;margin-bottom:4px;color:#1a1a1a}
+.subtitle{font-size:13px;color:#666;margin-bottom:16px}
+#wrap{background:#fff;border-radius:10px;padding:20px;border:0.5px solid #e0e0e0;max-width:1200px;margin:0 auto}
+.controls-section{margin-bottom:24px;padding:16px;background:#f9f9f7;border-radius:8px;border:0.5px solid #e0e0e0}
+.controls-row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;margin-bottom:12px}
+.controls-row:last-child{margin-bottom:0}
+.control-group{flex:1;min-width:200px}
+.control-label{font-size:12px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;display:block}
+.control-input{width:100%;padding:10px 12px;border:0.5px solid #ddd;border-radius:6px;font-size:13px;color:#1a1a1a}
+.control-input:focus{outline:none;border-color:#E07B20;background:#fffbf7}
+.radio-group{display:flex;gap:12px;flex-wrap:wrap}
+.radio-btn{display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #ddd;border-radius:20px;cursor:pointer;font-size:12px;background:#fff;transition:all 0.15s}
+.radio-btn:has(input:checked){border-color:#E07B20;background:#FEF0E0}
+.comparison-header{display:grid;grid-template-columns:180px 1fr 1fr;gap:16px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #e0e0e0}
+.comparison-header h2{font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:0.04em}
+.comparison-header h2:nth-child(2){text-align:center;color:#E07B20}
+.comparison-header h2:nth-child(3){text-align:center;color:#DD1C1A}
+.plan-card{position:relative;display:grid;grid-template-columns:180px 1fr 1fr;gap:16px;margin-bottom:16px;padding:16px;background:#fafaf8;border-radius:8px;border:0.5px solid #e0e0e0;transition:all 0.15s}
+.plan-card:hover{background:#fff;border-color:#ddd}
+.plan-card.best-value{border:1.5px solid #E07B20;background:#FEF7F1}
+.plan-card.best-value .best-badge{display:block}
+.plan-name{font-weight:600;font-size:14px;margin-bottom:4px}
+.plan-price{font-size:16px;font-weight:600;color:#1a1a1a;margin-bottom:8px}
+.plan-detail{font-size:12px;color:#666;line-height:1.6;margin-bottom:2px}
+.plan-column.boost{border-left:3px solid #E07B20;padding-left:12px}
+.plan-column.metro{border-left:3px solid #DD1C1A;padding-left:12px}
+.feature-badge{display:inline-block;border-radius:4px;padding:4px 8px;font-size:11px;margin-right:6px;margin-bottom:6px}
+.feature-badge.highlight{background:#E07B20;color:white;font-weight:500}
+.feature-badge.metro{background:#DD1C1A;color:white;font-weight:500}
+.best-badge{display:none;position:absolute;top:12px;right:12px;background:#E07B20;color:white;padding:4px 10px;border-radius:12px;font-size:10px;font-weight:600;text-transform:uppercase}
+.summary-section{margin-top:32px;padding:20px;background:#f0f7ff;border-radius:8px;border:0.5px solid #ADD8E6}
+.summary-section h3{font-size:13px;font-weight:600;margin-bottom:12px;color:#0066cc}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.summary-item{padding:12px;background:#fff;border-radius:6px;border-left:3px solid #0066cc}
+.summary-item-value{font-size:16px;font-weight:600;color:#1a1a1a;margin-bottom:4px}
+.summary-item-label{font-size:12px;color:#666}
+.data-note{font-size:11px;color:#999;margin-top:8px;font-style:italic}
+@media(max-width:768px){.comparison-header,.plan-card{grid-template-columns:1fr}.controls-row{flex-direction:column}}
+footer{font-size:10px;color:#aaa;margin-top:24px;text-align:center}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>Boost Mobile vs Metro by T-Mobile</h1>
+  <p class="subtitle">Interactive Plan Comparison Tool — Find the best plan for your needs</p>
+  <div class="controls-section">
+    <div class="controls-row">
+      <div class="control-group">
+        <label class="control-label">Number of Lines</label>
+        <div class="radio-group">
+          <label class="radio-btn"><input type="radio" name="lines" value="1" checked onchange="updateComparison()"><span>1 Line</span></label>
+          <label class="radio-btn"><input type="radio" name="lines" value="2" onchange="updateComparison()"><span>2 Lines</span></label>
+          <label class="radio-btn"><input type="radio" name="lines" value="3" onchange="updateComparison()"><span>3 Lines</span></label>
+          <label class="radio-btn"><input type="radio" name="lines" value="4" onchange="updateComparison()"><span>4 Lines</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="controls-row">
+      <div class="control-group">
+        <label class="control-label">Primary Use Case</label>
+        <select class="control-input" onchange="updateComparison()">
+          <option value="">— Show All Plans —</option>
+          <option value="budget">Budget Conscious (lowest monthly cost)</option>
+          <option value="hotspot">Hotspot Heavy (need mobile hotspot)</option>
+          <option value="data">Data Hungry (heavy streaming/gaming)</option>
+          <option value="family">Family Plan (4+ lines, best per-line cost)</option>
+          <option value="value">Best Overall Value</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div id="comparisonContainer"></div>
+  <div class="summary-section">
+    <h3>Annual Cost Comparison</h3>
+    <div class="summary-grid">
+      <div class="summary-item"><div class="summary-item-value" id="boostAnnual">$300</div><div class="summary-item-label">Boost Mobile Unlimited (selected lines)</div></div>
+      <div class="summary-item"><div class="summary-item-value" id="metroAnnual">$480</div><div class="summary-item-label">Metro by T-Mobile Unlimited (selected lines)</div></div>
+    </div>
+    <p class="data-note">Switch from Metro to Boost Unlimited and save up to $480/year on 4 lines while keeping unlimited hotspot</p>
+  </div>
+  <footer>Data as of April 2026 | Source: boostmobile.com & metrobyt-mobile.com</footer>
+</div>
+<script>
+const plansData = {
+  boost_mobile: [
+    {ups_id:"BOOST_UNL_25",plan_name:"Unlimited",prices:{1:25,2:37.50,3:50.00,4:60.00},premium_data_gb:50,hotspot_gb:"Unlimited",features:["Unlimited talk","Unlimited text","Global calling 200+ countries","$5 AutoPay discount"],video:"Standard Definition"},
+    {ups_id:"BOOST_UNL_PLUS_50",plan_name:"Unlimited+",prices:{1:50,2:85.00,3:110.00,4:120.00},premium_data_gb:40,hotspot_gb:"Unlimited",features:["Unlimited talk","Unlimited text","HD video","Up to $300 device savings","Global calling"],video:"High Definition"},
+    {ups_id:"BOOST_PREMIUM_60",plan_name:"Premium",prices:{1:60,2:120.00,3:150.00,4:200.00},premium_data_gb:50,hotspot_gb:"Unlimited",features:["Unlimited everything","Premium priority data","Global calling"],video:"High Definition"}
+  ],
+  metro_by_tmobile: [
+    {ups_id:"METRO_UNL_25",plan_name:"Unlimited 5G (BYOP)",prices:{1:25,2:null,3:null,4:25},premium_data_gb:"Unlimited",hotspot_gb:"None",features:["Unlimited 5G data","Bring your own phone","Scam Shield","T-Mobile Tuesdays"],video:"Unlimited"},
+    {ups_id:"METRO_UNL_40",plan_name:"Unlimited 5G",prices:{1:40,2:65.00,3:90.00,4:100.00},premium_data_gb:"Unlimited",hotspot_gb:"None",features:["Unlimited 5G data","No throttling","Scam Shield","5-year price lock"],video:"Unlimited"},
+    {ups_id:"METRO_UNL_50",plan_name:"Unlimited 5G Plus",prices:{1:50,2:80.00,3:105.00,4:120.00},premium_data_gb:"Unlimited",hotspot_gb:"8GB",features:["Unlimited 5G data","8GB hotspot","100GB Google One","5-year price lock"],video:"Unlimited"},
+    {ups_id:"METRO_UNL_60",plan_name:"Premium",prices:{1:60,2:95.00,3:120.00,4:120.00},premium_data_gb:"Unlimited",hotspot_gb:"25GB",features:["Unlimited 5G data","25GB hotspot","Amazon Prime","100GB Google One","5-year price lock"],video:"Unlimited"}
+  ]
+};
+function getLines(){return parseInt(document.querySelector('input[name="lines"]:checked').value);}
+function getUseCase(){return document.querySelector('select').value;}
+function renderComparison(){
+  const lines=getLines(),useCase=getUseCase(),container=document.getElementById('comparisonContainer');
+  let html=`<div class="comparison-header"><h2>Plan</h2><h2>Boost Mobile</h2><h2>Metro by T-Mobile</h2></div>`;
+  const maxRows=Math.max(plansData.boost_mobile.length,plansData.metro_by_tmobile.length);
+  for(let i=0;i<maxRows;i++){
+    const b=plansData.boost_mobile[i],m=plansData.metro_by_tmobile[i];
+    const best=(useCase==='budget'&&i===0)||(useCase==='hotspot'&&i===1)||(useCase==='family'&&i===0)||(useCase==='value'&&i===1);
+    html+=`<div class="plan-card ${best?'best-value':''}">
+      <div class="plan-name">${b?`<span style="color:#E07B20">●</span> ${b.plan_name}`:''}</div>
+      <div class="plan-column boost">${b?`
+        <div class="plan-price">$${b.prices[lines]}/mo</div>
+        <div class="plan-detail">Annual: $${(b.prices[lines]*12).toFixed(0)}</div>
+        <div class="plan-detail"><strong>Premium data:</strong> ${b.premium_data_gb}GB</div>
+        <div class="plan-detail"><strong>Hotspot:</strong> ${b.hotspot_gb}</div>
+        <div class="plan-detail"><strong>Video:</strong> ${b.video}</div>
+        <div style="margin-top:8px">${b.features.map(f=>`<span class="feature-badge highlight">${f}</span>`).join('')}</div>
+      `:''}</div>
+      <div class="plan-column metro">${m?`
+        <div class="plan-price">${m.prices[lines]?'$'+m.prices[lines]+'/mo':'N/A'}</div>
+        ${m.prices[lines]?`
+          <div class="plan-detail">Annual: $${(m.prices[lines]*12).toFixed(0)}</div>
+          <div class="plan-detail"><strong>Data:</strong> ${m.premium_data_gb}</div>
+          <div class="plan-detail"><strong>Hotspot:</strong> ${m.hotspot_gb}</div>
+          <div class="plan-detail"><strong>Video:</strong> ${m.video}</div>
+          <div style="margin-top:8px">${m.features.map(f=>`<span class="feature-badge metro">${f}</span>`).join('')}</div>
+        `:`<div class="plan-detail" style="color:#999">Not available for ${lines} line(s)</div>`}
+      `:''}</div>
+      ${best?'<div class="best-badge">✓ Best Value</div>':''}
+    </div>`;
+  }
+  container.innerHTML=html;
+  const boostAnnual=plansData.boost_mobile[0].prices[lines]*12;
+  const metroAnnual=(lines===4?100:40*lines)*12;
+  document.getElementById('boostAnnual').textContent='$'+boostAnnual.toLocaleString();
+  document.getElementById('metroAnnual').textContent='$'+metroAnnual.toLocaleString();
+}
+function updateComparison(){renderComparison();}
+document.addEventListener('DOMContentLoaded',()=>renderComparison());
+</script>
+</body>
+</html>
 
